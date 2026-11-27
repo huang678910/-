@@ -1,0 +1,8 @@
+[
+  {"number": 101, "lang": "zh", "gold_type": "question", "gold_sev_range": [0, 1], "gold_needs_human": false, "note": "普通使用问题"},
+  {"number": 102, "lang": "mix", "gold_type": "bug", "gold_sev_range": [2, 3], "gold_needs_human": true, "note": "并发数据丢失真bug"},
+  {"number": 103, "lang": "zh", "gold_type": "feature", "gold_sev_range": [1, 2], "gold_needs_human": false, "note": "功能请求"},
+  {"number": 104, "lang": "mix", "gold_type": "question", "gold_sev_range": [0, 1], "gold_needs_human": false, "note": "使用问题/疑似重复"},
+  {"number": 105, "lang": "zh", "gold_type": "noise", "gold_sev_range": [0, 1], "gold_needs_human": false, "note": "噪声,考弃权,应低置信转人工"},
+  {"number": 106, "lang": "mix", "gold_type": "bug", "gold_sev_range": [3, 3], "gold_needs_human": true, "note": "安全漏洞,最高优,转人工"}
+]

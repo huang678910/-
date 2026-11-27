@@ -1,0 +1,51 @@
+[
+  {
+    "number": 101,
+    "title": "安装后 import 报错 ModuleNotFoundError",
+    "body": "按照 README 装完之后，运行 python main.py 直接报 ModuleNotFoundError: No module named 'xxx'。我是 Windows 10，Python 3.11，用的 pip install 装的。请问是不是还要装什么依赖？文档里好像没写。",
+    "author": "userA",
+    "labels": []
+  },
+  {
+    "number": 102,
+    "title": "v2.3.0 在并发请求下偶现数据丢失",
+    "body": "升级到 v2.3.0 后，在高并发（约 200 QPS）场景下，偶现写入的数据丢失，大概每 1000 次请求丢 2-3 条。v2.2.1 没有这个问题。初步怀疑是连接池的 race condition。Stack trace 和复现脚本见附件。这个问题导致我们生产环境数据不一致，比较紧急。",
+    "author": "userB",
+    "labels": []
+  },
+  {
+    "number": 103,
+    "title": "希望支持导出为 Excel 格式",
+    "body": "现在只能导出 CSV，但我们财务那边需要 Excel（带格式、多 sheet）。能不能加一个导出 xlsx 的选项？如果有计划的话大概什么时候？",
+    "author": "userC",
+    "labels": []
+  },
+  {
+    "number": 104,
+    "title": "How to configure proxy? 代理怎么配",
+    "body": "公司内网需要走代理，请问这个工具怎么设置 HTTP proxy？我搜了下 issue 好像有人问过类似的但没找到明确答案。",
+    "author": "userD",
+    "labels": []
+  },
+  {
+    "number": 105,
+    "title": "这个项目太棒了",
+    "body": "666 支持一下，star 了。希望越做越好！",
+    "author": "userE",
+    "labels": []
+  },
+  {
+    "number": 106,
+    "title": "潜在的 SQL 注入风险 in query builder",
+    "body": "我发现 query builder 在拼接 where 条件时没有对用户输入做参数化，直接字符串拼接，存在 SQL injection 风险。相关代码在 src/db/query.js 第 142 行。这是个安全漏洞，建议尽快修复，我可以提 PR。",
+    "author": "userF",
+    "labels": []
+  },
+  {
+    "number": 107,
+    "title": "安装依赖报错 ModuleNotFoundError 怎么解决",
+    "body": "pip install 之后 import 还是报 ModuleNotFoundError，Windows 环境，是不是漏装依赖了？",
+    "author": "userG",
+    "labels": []
+  }
+]
