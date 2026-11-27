@@ -5,7 +5,7 @@
 
 > 当前为 **mock 模式**：零 key、零外部依赖即可跑通全链路。拿到 Jev key 后改 `.env` 即切真实模型，上层代码零改动。
 
-> 2026-11-27：Actions Demo 的本地实现与回归验证已完成，待发布到公开测试仓库进行云端验收。先完成 Actions Demo，再做 GitHub App 与后台；真实 Jev 接入暂缓。
+> 2026-11-27：Actions Demo 已发布到 `huang678910/-`，44 项本地回归测试与 7 个云端验收场景通过，运行证据见 [CLOUD_ACCEPTANCE.md](CLOUD_ACCEPTANCE.md)。GitHub App 与后台尚未开始；真实 Jev 接入暂缓。
 
 ## Actions Demo
 

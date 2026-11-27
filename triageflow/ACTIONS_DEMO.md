@@ -6,7 +6,7 @@
 
 将项目根目录下的 `.github/`、`.gitignore` 和 `triageflow/` 放入你拥有写权限的 **GitHub.com 公开测试仓库默认分支**。`.github/` 必须位于仓库根目录。
 
-只发布 Demo 需要的文件；不要上传 `.env`、Netlify 代理目录、历史探测脚本或本地运行附件。当前本地目录尚未初始化 Git；发布需要用户确认后执行。
+只发布 Demo 需要的文件；不要上传 `.env`、Netlify 代理目录、历史探测脚本或本地运行附件。当前 Demo 已经用户确认发布到 `huang678910/-` 的 `main` 分支，并完成云端验收，证据见 [CLOUD_ACCEPTANCE.md](CLOUD_ACCEPTANCE.md)。
 
 在仓库的 Issues → Labels 中预先创建下列标签。程序只会向触发的 Issue 追加标签，不会创建或修改仓库级标签。
 
@@ -62,7 +62,7 @@ suspicious
 
 ## 5. 手动确认知识页
 
-线上只检索 `triageflow/data/confirmed_wiki/*.md`。此目录初始为空；旧 `data/wiki/` 中的两页模板仅用于本地 mock 示例，不参与 Actions 自动回复。
+线上只检索 `triageflow/data/confirmed_wiki/*.md`。当前附带一页人工核对的只读模式 Demo 知识，来源为本仓库 Issue #1；旧 `data/wiki/` 中的两页模板仅用于本地 mock 示例，不参与 Actions 自动回复。将 Demo 复制到其他仓库时，需先人工核实并替换为该仓库自己的历史问答来源，否则会因跨仓库来源校验转为草稿。
 
 在历史 Issue 已解决后，由维护者核对真实解法与适用范围，使用现有 WikiPage 格式写一页 Markdown，人工提交到默认分支。以下是格式模板，提交前必须替换占位内容，不能把模板当成真实知识：
 
@@ -104,7 +104,7 @@ python -m triageflow.eval.run_eval
 
 本地 CLI 仍使用 `GITHUB_MODE=mock`，其结果是动作计划，不代表已向 GitHub 发出评论。Actions 的真实 API 接入入口是 `python -m triageflow.actions`，它由工作流提供事件文件、仓库、Issue 编号与 token；不能用本地 CLI 的 `GITHUB_MODE=real` 替代。
 
-## 8. 云端验收步骤（待执行）
+## 8. 云端复验步骤
 
 1. 先创建一个普通使用问题，手动勾选 `dry_run`：应有只读报告，Issue 无新增标签或评论。
 2. 对同一问题取消 `dry_run`：未添加确认知识页时应打 `needs-review` 并提供可下载草稿，不发评论。
@@ -114,4 +114,4 @@ python -m triageflow.eval.run_eval
 6. 新建安全风险或数据丢失问题：应转人工，即使命中相似知识也不回复。
 7. 开启只读变量，再创建普通问题：应仅有报告，没有新增评论和标签。
 
-以上云端结果、真实 token 权限和附件下载尚待发布后验收。有限的文本注入检测不等于通用安全防护；mock 评测也不代表真实模型准确率。
+2026-11-27 已在 `huang678910/-` 完成以上验收，并额外验证典型提示注入转人工；真实 token 权限、标签/评论写入及全部 7 次运行附件下载均已核对。首次冷启动草稿测试在提交确认知识页之前完成。运行链接、Issue 和检查结果见 [CLOUD_ACCEPTANCE.md](CLOUD_ACCEPTANCE.md)。有限的文本注入检测不等于通用安全防护；mock 评测也不代表真实模型准确率。
